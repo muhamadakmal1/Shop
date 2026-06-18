@@ -1,0 +1,755 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Muna Kirana Shop — Wholesale Sewing Notions &amp; Stationery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --cream:#FAF6EE;
+    --ink:#1C1C1C;
+    --spool-red:#B23A2E;
+    --bobbin-green:#3F6B4A;
+    --brass:#D4A24C;
+    --line: rgba(28,28,28,0.14);
+    --paper: #FFFEFA;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--cream);
+    color:var(--ink);
+    font-family:'Inter',sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.01ms !important; animation-iteration-count:1 !important; transition-duration:0.01ms !important;}
+  }
+
+  a{color:inherit; text-decoration:none;}
+
+  .wrap{
+    max-width:1140px;
+    margin:0 auto;
+    padding:0 24px;
+  }
+
+  /* ---------- Header ---------- */
+  header{
+    position:sticky;
+    top:0;
+    z-index:50;
+    background:rgba(250,246,238,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:16px 24px;
+    max-width:1140px;
+    margin:0 auto;
+  }
+  .brand{
+    display:flex;
+    align-items:center;
+    gap:10px;
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    font-size:1.15rem;
+    letter-spacing:-0.01em;
+  }
+  .brand .mark{
+    width:30px;height:30px;
+    border-radius:50%;
+    background:var(--spool-red);
+    position:relative;
+    flex-shrink:0;
+  }
+  .brand .mark::before, .brand .mark::after{
+    content:"";
+    position:absolute;
+    background:var(--cream);
+    border-radius:50%;
+  }
+  .brand .mark::before{ width:9px; height:9px; top:6px; left:6px; }
+  .brand .mark::after{ width:9px; height:9px; bottom:6px; right:6px; }
+
+  .navlinks{
+    display:flex;
+    gap:28px;
+    font-size:0.92rem;
+    font-weight:500;
+  }
+  .navlinks a{
+    position:relative;
+    padding:4px 0;
+  }
+  .navlinks a::after{
+    content:"";
+    position:absolute;
+    left:0; bottom:0;
+    width:0%;
+    height:2px;
+    background:var(--spool-red);
+    transition:width 0.25s ease;
+  }
+  .navlinks a:hover::after{ width:100%; }
+
+  .nav-cta{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    background:var(--ink);
+    color:var(--cream);
+    font-size:0.85rem;
+    font-weight:600;
+    padding:10px 18px;
+    border-radius:3px;
+    transition:background 0.2s ease, transform 0.2s ease;
+  }
+  .nav-cta:hover{ background:var(--spool-red); transform:translateY(-1px); }
+
+  .menu-toggle{ display:none; }
+
+  /* ---------- Hero ---------- */
+  .hero{
+    padding:88px 24px 64px;
+    position:relative;
+    overflow:hidden;
+  }
+  .hero-inner{
+    max-width:1140px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:48px;
+    align-items:center;
+  }
+  .eyebrow{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--bobbin-green);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:22px;height:1px;
+    background:var(--bobbin-green);
+  }
+  h1{
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    font-size:3.2rem;
+    line-height:1.04;
+    letter-spacing:-0.02em;
+    margin-bottom:22px;
+  }
+  h1 .accent{ color:var(--spool-red); }
+  .hero p.lede{
+    font-size:1.08rem;
+    color:#3a3a3a;
+    max-width:480px;
+    margin-bottom:32px;
+  }
+  .hero-actions{
+    display:flex;
+    gap:14px;
+    flex-wrap:wrap;
+  }
+  .btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    font-weight:600;
+    font-size:0.92rem;
+    padding:14px 24px;
+    border-radius:3px;
+    transition:transform 0.2s ease, background 0.2s ease, box-shadow 0.2s ease;
+    border:1.5px solid var(--ink);
+  }
+  .btn-primary{
+    background:var(--spool-red);
+    border-color:var(--spool-red);
+    color:var(--cream);
+  }
+  .btn-primary:hover{ transform:translateY(-2px); box-shadow:0 6px 18px rgba(178,58,46,0.3); }
+  .btn-ghost{
+    background:transparent;
+    color:var(--ink);
+  }
+  .btn-ghost:hover{ background:var(--ink); color:var(--cream); }
+
+  /* spool visual */
+  .spool-visual{
+    position:relative;
+    height:380px;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+  }
+  .spool{
+    position:relative;
+    width:200px;
+    height:280px;
+  }
+  .spool-disc{
+    position:absolute;
+    left:0; right:0;
+    width:200px;
+    height:46px;
+    border-radius:50%;
+    background:var(--paper);
+    border:2px solid var(--ink);
+  }
+  .spool-disc.top{ top:0; }
+  .spool-disc.bottom{ bottom:0; }
+  .spool-body{
+    position:absolute;
+    top:23px;
+    left:38px;
+    width:124px;
+    height:234px;
+    background:repeating-linear-gradient(
+      180deg,
+      var(--spool-red) 0px,
+      var(--spool-red) 6px,
+      #9c2f25 6px,
+      #9c2f25 7px
+    );
+    border-left:2px solid var(--ink);
+    border-right:2px solid var(--ink);
+  }
+  .spool-tag{
+    position:absolute;
+    bottom:-18px;
+    right:-30px;
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    padding:10px 14px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.74rem;
+    border-radius:2px;
+    box-shadow:4px 4px 0 var(--ink);
+    transform:rotate(4deg);
+  }
+
+  /* ---------- Trust strip ---------- */
+  .trust{
+    border-top:1px solid var(--line);
+    border-bottom:1px solid var(--line);
+    background:var(--paper);
+  }
+  .trust-row{
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:18px;
+    padding:22px 24px;
+    max-width:1140px;
+    margin:0 auto;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:#555;
+    text-transform:uppercase;
+    letter-spacing:0.04em;
+  }
+  .trust-row span{ display:flex; align-items:center; gap:8px; }
+  .dot{ width:6px;height:6px;border-radius:50%;background:var(--bobbin-green); }
+
+  /* ---------- Section heads ---------- */
+  .section{ padding:80px 24px; }
+  .section-head{
+    display:flex;
+    justify-content:space-between;
+    align-items:flex-end;
+    margin-bottom:44px;
+    flex-wrap:wrap;
+    gap:16px;
+  }
+  .section-tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    letter-spacing:0.08em;
+    text-transform:uppercase;
+    color:var(--bobbin-green);
+    margin-bottom:10px;
+    display:block;
+  }
+  h2{
+    font-family:'Archivo',sans-serif;
+    font-weight:800;
+    font-size:2.1rem;
+    letter-spacing:-0.01em;
+  }
+  .section-head p{
+    max-width:340px;
+    color:#555;
+    font-size:0.95rem;
+  }
+
+  /* ---------- Catalog (price-tag cards) ---------- */
+  .catalog-grid{
+    display:grid;
+    grid-template-columns:repeat(3, 1fr);
+    gap:22px;
+  }
+  .tag-card{
+    background:var(--paper);
+    border:1.5px solid var(--ink);
+    border-radius:4px;
+    padding:26px 22px 22px;
+    position:relative;
+    transition:transform 0.25s ease, box-shadow 0.25s ease;
+  }
+  .tag-card:hover{
+    transform:translateY(-4px);
+    box-shadow:6px 6px 0 var(--brass);
+  }
+  .tag-hole{
+    position:absolute;
+    top:16px; left:22px;
+    width:12px;height:12px;
+    border-radius:50%;
+    background:var(--cream);
+    border:1.5px solid var(--ink);
+  }
+  .tag-hole::after{
+    content:"";
+    position:absolute;
+    top:50%; left:-9px;
+    width:9px;height:1.5px;
+    background:var(--ink);
+    transform:translateY(-50%);
+  }
+  .tag-code{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    color:var(--spool-red);
+    margin-left:34px;
+    margin-bottom:10px;
+    display:block;
+  }
+  .tag-card h3{
+    font-family:'Archivo',sans-serif;
+    font-size:1.2rem;
+    font-weight:700;
+    margin-bottom:8px;
+  }
+  .tag-card p{
+    font-size:0.88rem;
+    color:#555;
+    margin-bottom:14px;
+  }
+  .tag-card .tag-meta{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    border-top:1px dashed var(--line);
+    padding-top:12px;
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.74rem;
+    color:var(--bobbin-green);
+  }
+
+  /* ---------- Why us ---------- */
+  .why-grid{
+    display:grid;
+    grid-template-columns:repeat(4,1fr);
+    gap:1px;
+    background:var(--line);
+    border:1px solid var(--line);
+  }
+  .why-cell{
+    background:var(--cream);
+    padding:32px 24px;
+  }
+  .why-num{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.78rem;
+    color:var(--spool-red);
+    margin-bottom:14px;
+  }
+  .why-cell h4{
+    font-family:'Archivo',sans-serif;
+    font-size:1.05rem;
+    margin-bottom:8px;
+  }
+  .why-cell p{ font-size:0.86rem; color:#555; }
+
+  /* ---------- How to order ---------- */
+  .order-steps{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:32px;
+  }
+  .step{
+    padding-left:0;
+  }
+  .step-line{
+    width:100%;
+    height:1px;
+    background:var(--line);
+    margin-bottom:16px;
+    position:relative;
+  }
+  .step-line::before{
+    content:"";
+    position:absolute;
+    left:0; top:-3px;
+    width:7px;height:7px;
+    border-radius:50%;
+    background:var(--spool-red);
+  }
+  .step h4{
+    font-family:'Archivo',sans-serif;
+    font-size:1.1rem;
+    margin-bottom:8px;
+  }
+  .step p{ font-size:0.9rem; color:#555; }
+
+  /* ---------- Contact / CTA band ---------- */
+  .cta-band{
+    background:var(--ink);
+    color:var(--cream);
+    padding:72px 24px;
+  }
+  .cta-inner{
+    max-width:1140px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.2fr 1fr;
+    gap:48px;
+    align-items:center;
+  }
+  .cta-inner h2{ color:var(--cream); margin-bottom:14px; }
+  .cta-inner p{ color:#cfcfc9; font-size:0.96rem; max-width:420px; }
+  .contact-card{
+    background:var(--cream);
+    color:var(--ink);
+    border-radius:4px;
+    padding:30px;
+  }
+  .contact-row{
+    display:flex;
+    align-items:center;
+    gap:14px;
+    padding:14px 0;
+    border-bottom:1px solid var(--line);
+  }
+  .contact-row:last-child{ border-bottom:none; padding-bottom:0; }
+  .contact-icon{
+    width:38px;height:38px;
+    border-radius:50%;
+    background:var(--cream);
+    border:1.5px solid var(--ink);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    flex-shrink:0;
+  }
+  .contact-label{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.7rem;
+    text-transform:uppercase;
+    color:#777;
+    letter-spacing:0.05em;
+    margin-bottom:2px;
+  }
+  .contact-value{ font-weight:600; font-size:0.98rem; }
+
+  /* ---------- Footer ---------- */
+  footer{
+    padding:32px 24px;
+    border-top:1px solid var(--line);
+  }
+  .footer-inner{
+    max-width:1140px;
+    margin:0 auto;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    flex-wrap:wrap;
+    gap:12px;
+    font-size:0.82rem;
+    color:#666;
+  }
+
+  /* ---------- Responsive ---------- */
+  @media (max-width:860px){
+    .navlinks{ display:none; }
+    h1{ font-size:2.3rem; }
+    .hero-inner{ grid-template-columns:1fr; gap:40px; }
+    .spool-visual{ height:240px; order:-1; }
+    .spool{ width:140px; height:200px; }
+    .spool-disc{ width:140px; height:32px; }
+    .spool-body{ width:88px; height:168px; left:26px; top:16px; }
+    .catalog-grid{ grid-template-columns:repeat(2,1fr); }
+    .why-grid{ grid-template-columns:repeat(2,1fr); }
+    .order-steps{ grid-template-columns:1fr; gap:24px; }
+    .cta-inner{ grid-template-columns:1fr; }
+  }
+  @media (max-width:560px){
+    h1{ font-size:1.9rem; }
+    .catalog-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; }
+    .trust-row{ flex-direction:column; }
+    .hero{ padding:64px 20px 48px; }
+    .section{ padding:56px 20px; }
+  }
+
+  /* focus visibility */
+  a:focus-visible, button:focus-visible{
+    outline:2px solid var(--spool-red);
+    outline-offset:3px;
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="nav">
+    <div class="brand">
+      <span class="mark" aria-hidden="true"></span>
+      Muna Kirana Shop
+    </div>
+    <nav class="navlinks">
+      <a href="#catalog">Catalog</a>
+      <a href="#why">Why Us</a>
+      <a href="#order">How to Order</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="nav-cta" href="tel:+919628656078">Call to Order</a>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <span class="eyebrow">Wholesale &middot; Tailors &amp; Retailers</span>
+      <h1>Every spool, <span class="accent">button</span> &amp; zip<br>your shop runs on.</h1>
+      <p class="lede">Muna Kirana Shop supplies tailors, garment units and retail shops with thread, buttons, zips, hooks, elastic, silai accessories and stationery — at wholesale rates, ready when you need restocking.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="tel:+919628656078">Call +91 96286 56078</a>
+        <a class="btn btn-ghost" href="#catalog">View Catalog</a>
+      </div>
+    </div>
+    <div class="spool-visual" aria-hidden="true">
+      <div class="spool">
+        <div class="spool-disc top"></div>
+        <div class="spool-body"></div>
+        <div class="spool-disc bottom"></div>
+        <div class="spool-tag">B2B / WHOLESALE<br>RATE CARD ON CALL</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust">
+  <div class="trust-row">
+    <span><span class="dot"></span>Bulk &amp; retail quantities</span>
+    <span><span class="dot"></span>Same-day pickup available</span>
+    <span><span class="dot"></span>Trusted by local tailors &amp; shops</span>
+    <span><span class="dot"></span>Stock updated regularly</span>
+  </div>
+</div>
+
+<section class="section" id="catalog">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">001 — Product Range</span>
+        <h2>What we stock</h2>
+      </div>
+      <p>Six core categories covering sewing notions and everyday stationery — call for full rate card and minimum order quantities.</p>
+    </div>
+
+    <div class="catalog-grid">
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / DH-01</span>
+        <h3>Dhaga (Thread)</h3>
+        <p>All-purpose sewing thread in cotton and polyester, full colour range, multiple spool sizes for tailoring and machine work.</p>
+        <div class="tag-meta"><span>Available</span><span>Bulk pricing</span></div>
+      </div>
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / BT-02</span>
+        <h3>Buttons</h3>
+        <p>Shirt, coat, jeans and fancy buttons in plastic, metal and wood finishes — assorted sizes and card packs.</p>
+        <div class="tag-meta"><span>Available</span><span>Bulk pricing</span></div>
+      </div>
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / ZP-03</span>
+        <h3>Zip (Chain)</h3>
+        <p>Metal and nylon zips by the roll or piece, standard lengths for trousers, jackets and bags, with matching sliders.</p>
+        <div class="tag-meta"><span>Available</span><span>Bulk pricing</span></div>
+      </div>
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / HK-04</span>
+        <h3>Hook &amp; Lace</h3>
+        <p>Saree and blouse hooks, eyes, and lace trims in cotton and synthetic varieties for finishing garments.</p>
+        <div class="tag-meta"><span>Available</span><span>Bulk pricing</span></div>
+      </div>
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / EL-05</span>
+        <h3>Elastic</h3>
+        <p>Flat and round elastic in multiple widths, sold by the metre or full roll, for waistbands and stretch finishing.</p>
+        <div class="tag-meta"><span>Available</span><span>Bulk pricing</span></div>
+      </div>
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / SL-06</span>
+        <h3>Silai Accessories</h3>
+        <p>Needles, pins, measuring tape, chalk, scissors and other small tailoring essentials kept in stock.</p>
+        <div class="tag-meta"><span>Available</span><span>Bulk pricing</span></div>
+      </div>
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / PN-07</span>
+        <h3>Pens &amp; Copy</h3>
+        <p>Pens, pencils, notebooks (copy) and basic stationery items for shops and everyday use.</p>
+        <div class="tag-meta"><span>Available</span><span>Bulk pricing</span></div>
+      </div>
+
+      <div class="tag-card">
+        <span class="tag-hole" aria-hidden="true"></span>
+        <span class="tag-code">SKU / GN-08</span>
+        <h3>General Kirana Items</h3>
+        <p>Ask about other day-to-day shop supplies we keep alongside our notions and stationery range.</p>
+        <div class="tag-meta"><span>On request</span><span>Call to confirm</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="why" style="background:var(--paper); border-top:1px solid var(--line); border-bottom:1px solid var(--line);">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">002 — Why Order With Us</span>
+        <h2>Built for repeat orders</h2>
+      </div>
+      <p>We deal directly with tailors and shopkeepers, so our stock and pricing are set up for regular restocking, not one-off purchases.</p>
+    </div>
+    <div class="why-grid">
+      <div class="why-cell">
+        <div class="why-num">A</div>
+        <h4>Wholesale rates</h4>
+        <p>Pricing scaled for shopkeepers and tailoring units, not single-piece retail.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">B</div>
+        <h4>Wide range, one counter</h4>
+        <p>Thread to stationery — fewer suppliers to coordinate with for your shop.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">C</div>
+        <h4>Quick turnaround</h4>
+        <p>Call ahead and your order is kept ready for pickup the same day.</p>
+      </div>
+      <div class="why-cell">
+        <div class="why-num">D</div>
+        <h4>Known locally</h4>
+        <p>An established kirana shop trusted by tailors and shopkeepers nearby.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="order">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <span class="section-tag">003 — Ordering Process</span>
+        <h2>How to order</h2>
+      </div>
+      <p>No online cart — just a call or message, and your order is ready.</p>
+    </div>
+    <div class="order-steps">
+      <div class="step">
+        <div class="step-line"></div>
+        <h4>Call or message us</h4>
+        <p>Tell us what you need — Dhaga, buttons, zips or any item from our range — and the quantity.</p>
+      </div>
+      <div class="step">
+        <div class="step-line"></div>
+        <h4>We confirm stock &amp; rate</h4>
+        <p>We check availability and share wholesale pricing for your order on call.</p>
+      </div>
+      <div class="step">
+        <div class="step-line"></div>
+        <h4>Pickup or delivery</h4>
+        <p>Collect from the shop or arrange delivery for larger orders, as agreed.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <div class="cta-inner">
+    <div>
+      <span class="section-tag" style="color:var(--brass);">004 — Get In Touch</span>
+      <h2>Ready to restock your shop?</h2>
+      <p>Call us directly for the current rate card, stock check, or to place a bulk order. We're happy to talk through quantities and delivery.</p>
+    </div>
+    <div class="contact-card">
+      <div class="contact-row">
+        <div class="contact-icon" aria-hidden="true">📞</div>
+        <div>
+          <div class="contact-label">Phone</div>
+          <a class="contact-value" href="tel:+919628656078">+91 96286 56078</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon" aria-hidden="true">📷</div>
+        <div>
+          <div class="contact-label">Instagram</div>
+          <a class="contact-value" href="https://instagram.com/nasim_sheikh_" target="_blank" rel="noopener">@nasim_sheikh_</a>
+        </div>
+      </div>
+      <div class="contact-row">
+        <div class="contact-icon" aria-hidden="true">🏬</div>
+        <div>
+          <div class="contact-label">Shop</div>
+          <div class="contact-value">Muna Kirana Shop</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <span>&copy; 2026 Muna Kirana Shop. All rights reserved.</span>
+    <span>Thread &middot; Buttons &middot; Zips &middot; Elastic &middot; Stationery</span>
+  </div>
+</footer>
+
+</body>
+</html>
